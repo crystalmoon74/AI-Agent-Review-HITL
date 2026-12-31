@@ -28,7 +28,7 @@
 1. https://render.com 에 GitHub 계정으로 가입한다.
 2. **New → Blueprint**에서 이 저장소를 고른다. `render.yaml`의 설정이 채워진다.
 3. 비어 있는 값 4개를 넣는다: `OPENAI_API_KEY`, `DATABASE_URL`, `BREVO_API_KEY`, `MAIL_FROM`. 메일을 쓰지 않으면 뒤의 두 개는 비워 둔다.
-4. 배포가 끝나면 `https://....onrender.com/api/health`가 `{"ok":true,"store":"postgres","mail":true}`를 보여 준다. `store`가 `sqlite`이면 `DATABASE_URL`이 빠진 것이고, 재시작하면 데이터가 사라진다.
+4. 배포가 끝나면 `https://....onrender.com/api/health`가 `{"ok":true,"store":"postgres","mail":true}`를 보여 준다. `mail`이 `false`이면 `BREVO_API_KEY`나 `MAIL_FROM`이 빠진 것이다. `DATABASE_URL`이 없으면 서버가 켜지지 않는다.
 
 OpenAI 콘솔에서 이 프로젝트의 월 사용 한도도 정해 둔다. 서비스 안에도 하루 100건 한도가 있다.
 

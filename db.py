@@ -143,6 +143,8 @@ def open_database(folder: str | Path):
     if url := database_url():
         db = Postgres(url)
         return db, db.saver()
+    if os.environ.get("RENDER"):   # 디스크가 재시작할 때 지워진다. 조용히 데이터를 잃느니 켜지 않는다
+        raise RuntimeError("DATABASE_URL 이 없습니다. Render 의 Environment 에 Supabase 의 Session pooler 주소를 넣어 주세요")
     from langgraph.checkpoint.sqlite import SqliteSaver
     folder = Path(folder)
     folder.mkdir(exist_ok=True)

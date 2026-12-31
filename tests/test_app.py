@@ -296,6 +296,13 @@ def test_someone_else_cannot_lock_my_account(site, monkeypatch):
     assert login("9.9.9.9", PW) == 429 and login("8.8.8.8", PW) == 200
 
 
+def test_deployed_server_refuses_to_start_without_a_database(tmp_path, monkeypatch):
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        server.create_app(tmp_path, FakeLLM())
+
+
 def test_big_requests_and_headers(site):
     me = site.user("req")
     r = site.client.post("/api/cases", content=b"{" + b" " * 500_000, headers={"Authorization": f"Bearer {me}"})
