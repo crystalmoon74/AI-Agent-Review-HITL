@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 import evaluate
 from agent import MAX_REJUDGE, Agent, Conflict, openai_llm
 from auth import Auth, AuthError
-from db import now, open_database
+from db import database_url, now, open_database
 from gate import CRITERIA
 from grading import RULES
 from mailer import STATUS, Mailer, from_env
@@ -295,7 +295,8 @@ def create_app(data_dir: str | Path = ROOT / "var", llm=None, start=None, send=N
     # ── 로그인 ──
     @app.get("/api/health")
     def health():
-        return {"ok": True}
+        # 배포 설정이 제대로 들어갔는지 볼 수 있게 한다. 값은 보여 주지 않는다
+        return {"ok": True, "store": "postgres" if database_url() else "sqlite", "mail": mailer.on}
 
     @app.get("/api/departments")
     def departments():
