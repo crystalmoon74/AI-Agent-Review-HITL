@@ -190,8 +190,8 @@ def test_brevo_request(monkeypatch):
     assert seen["json"]["headers"] == first["headers"]   # 같은 건은 같은 중복 방지 키를 쓴다
     seen.update(code=400, body={"code": "duplicate_parameter"})
     send("a@example.test", "제목", "본문", "result:1")
-    seen.update(code=401, body={"code": "unauthorized"})
-    with pytest.raises(mailer.Rejected):
+    seen.update(code=401, body={"code": "unauthorized", "message": "unrecognised IP"})
+    with pytest.raises(mailer.Rejected, match="401 unauthorized unrecognised IP"):
         send("a@example.test", "제목", "본문", "result:1")
     seen.update(code=503)
     with pytest.raises(RuntimeError):

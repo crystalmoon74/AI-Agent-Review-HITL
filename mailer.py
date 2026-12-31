@@ -33,9 +33,10 @@ def brevo(key: str, sender: str) -> Send:
         if res.status_code >= 500:
             raise RuntimeError(f"메일 서비스 오류 {res.status_code}")
         if res.status_code >= 400:
-            code = res.json().get("code", "") if "json" in res.headers.get("content-type", "") else ""
+            body = res.json() if "json" in res.headers.get("content-type", "") else {}
+            code = body.get("code", "")
             if code not in ("duplicate_parameter", "duplicate_request"):   # 이미 받은 요청이면 나간 것이다
-                raise Rejected(f"{res.status_code} {code}")
+                raise Rejected(f"{res.status_code} {code} {str(body.get('message', ''))[:300]}")   # 서버 기록에만 남는다
     return send
 
 
@@ -60,6 +61,7 @@ class Mailer:
         if self.db.take({"mail:total": LIMIT_MAIL}):
             raise Rejected("하루 발송 한도")
         self._send(to, f"[{APP}] {_line(subject)}", text, once)
+        log.info("메일 서비스가 받음: %s", once.split(":")[0])   # 받는 사람과 토큰은 남기지 않는다
 
     # ── 이메일 확인 ──
     def confirm(self, to: str, token: str) -> None:
@@ -114,5 +116,5 @@ class Mailer:
                            f'{", ".join(r["label"] for r in reasons)}\n\n{self.site}/#/review/{case_id}', f"review:{case_id}:{u['id']}:{uuid.uuid4()}")
                 sent += 1
             except Exception as e:   # 한 사람에게 실패해도 나머지에게는 보낸다. 대기함에는 그대로 보인다
-                log.warning("건 %s 검토 알림 실패: %s", case_id, type(e).__name__)
+                log.warning("건 %s 검토 알림 실패: %s %s", case_id, type(e).__name__, e if isinstance(e, Rejected) else "")
         return sent

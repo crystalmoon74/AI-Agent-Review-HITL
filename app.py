@@ -27,7 +27,7 @@ from auth import Auth, AuthError
 from db import database_url, now, open_database
 from gate import CRITERIA
 from grading import RULES
-from mailer import STATUS, Mailer, from_env
+from mailer import STATUS, Mailer, Rejected, from_env
 from outbox import Outbox
 
 log = logging.getLogger("app")
@@ -319,7 +319,7 @@ def create_app(data_dir: str | Path = ROOT / "var", llm=None, start=None, send=N
             try:
                 work(*args)
             except Exception as e:
-                log.warning("메일 발송 실패: %s", type(e).__name__)
+                log.warning("메일 발송 실패: %s %s", type(e).__name__, e if isinstance(e, Rejected) else "")
         start(safe) if start else pool.submit(safe)
 
     @app.post("/api/confirm")
@@ -495,4 +495,6 @@ def create_app(data_dir: str | Path = ROOT / "var", llm=None, start=None, send=N
 
 if __name__ == "__main__":
     import uvicorn
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+    logging.getLogger("mailer").setLevel(logging.INFO)
     uvicorn.run(create_app(), host="0.0.0.0" if BEHIND_PROXY else "127.0.0.1", port=int(os.environ.get("PORT") or 8000))
