@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import threading
@@ -142,7 +143,7 @@ v = Env(pathlib.Path(sys.argv[1])).start(RISKY)
 print(v["case_id"], v["checkpoint_id"], v["status"])
 """
     out = subprocess.run([sys.executable, "-X", "utf8", "-c", child, str(tmp_path)], capture_output=True, text=True, encoding="utf-8",
-                         cwd=ROOT, env={**__import__("os").environ, "PYTHONPATH": f"{ROOT};{ROOT / 'tests'}"})
+                         cwd=ROOT, env={**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "tests")])})
     assert out.returncode == 0, out.stderr
     case_id, checkpoint_id, status = out.stdout.split()
     assert status == "waiting"
