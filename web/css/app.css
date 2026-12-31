@@ -47,7 +47,7 @@ main > * { min-width: 0; margin: 0; }
 .tag { font-size: .78rem; font-weight: 600; padding: 1px 7px; border-radius: 6px; background: var(--off-weak); color: var(--off); } .t-ok { background: var(--ok-weak); color: var(--ok); } .t-guess { background: var(--wait-weak); color: var(--wait); }
 
 .field { display: grid; gap: 6px; margin-bottom: 18px; } .field label { font-weight: 600; } .hint { margin: 0; color: var(--muted); font-size: .9rem; } .count { justify-self: end; color: var(--muted); font-size: .85rem; }
-input:not([type=radio], [type=checkbox]), textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #8f95b2; border-radius: 10px; background: #fff; color: inherit; font: inherit; } textarea { resize: vertical; }
+input:not([type=radio], [type=checkbox]), textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #7f86a6; border-radius: 10px; background: #fff; color: inherit; font: inherit; } textarea { resize: vertical; }
 input[type=radio], input[type=checkbox] { accent-color: var(--main); width: 18px; height: 18px; }
 .examples { margin-bottom: 18px; } .filters { align-items: end; } .filters .field { margin: 0; min-width: 200px; } .check, .radio { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; }
 .auth { width: min(100%, 440px); margin: 24px auto; } .auth .btn { width: 100%; margin-bottom: 14px; }

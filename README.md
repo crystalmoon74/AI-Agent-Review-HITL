@@ -2,6 +2,9 @@
 
 업무를 적으면 AI가 분석, 판정, PRD 작성까지 끝내고, **판정이 모호하거나 위험한 건만** 내보내기 전에 멈춰 AX 담당자의 확인을 받는 서비스입니다.
 
+![승인 화면](docs/img/07-review.png)
+
+- **데모:** https://crystalmoon74.github.io/AI-Agent-Review-HITL/ (가입 없이 체험 가능. 처음 여는 데 최대 1분쯤 걸릴 수 있습니다)
 - 제출 보고서: [REPORT.md](REPORT.md) · 설계: [PRD.md](PRD.md)
 - 기록: [논의](docs/DISCUSSION_LOG.md) · [프로그램 목록](docs/PROGRAM_LIST.md) · [테스트](docs/TEST_LOG.md) · [배포 방법](docs/DEPLOY.md)
 
