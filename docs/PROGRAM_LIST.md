@@ -22,8 +22,8 @@
 | `web/` | STEP 1~5, 승인 대기함, 검토 상세, 사용자 목록, 부서, 발송함, 기준 검증 화면. 아래 표에 파일별로 정리 | M3 | 완료 |
 | `seed_local.py` | 로컬 시험 계정 만들기. 배포에서는 쓰지 않음 | M3 | 완료 |
 | `mailer.py` | 이메일 확인, 요청자 결과 메일, AX 담당자 알림(Brevo). 한 번만 보내기와 재발송 | M4 | 완료(대역으로 확인). 실제 수신 확인 전 |
-| `render.yaml` | Render 배포 설정 | M4 | 초안. 배포 전 |
-| `.github/workflows/` | `test.yml` 자동 테스트(SQLite, Postgres), `pages.yml` 화면 배포 | M4 | 초안. 배포 전 |
+| `render.yaml` | Render 배포 설정 | M4 | 완료 |
+| `.github/workflows/` | `test.yml` 자동 테스트(SQLite, Postgres), `pages.yml` 화면 배포 | M4 | 완료 |
 | `tests/` | 자동 테스트. `test_agent.py`, `test_gate.py`, `test_ported.py`, `test_evaluate.py`, `test_app.py`, `test_mail.py`, LLM 대역 `fakes.py` | M1~M4 | 완료(91건) |
 
 `python -m pytest`로 전체 테스트를 실행한다(LLM 비용 없음).
