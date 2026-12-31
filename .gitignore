@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+# 체크포인트와 발송함에는 업무 내용이 들어 있으므로 올리지 않는다
+var/
+.claude/

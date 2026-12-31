@@ -1,0 +1,38 @@
+name: pages
+# 화면(web/)만 GitHub Pages 에 올린다. API 주소는 저장소 변수 API_URL 에 둔다(비밀이 아니다).
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: vars.API_URL != ''   # 서버 주소가 정해진 뒤부터 배포한다
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: API 주소 넣기
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          [[ "$API_URL" =~ ^https://[a-z0-9.-]+$ ]] || { echo "저장소 변수 API_URL 을 https://... 로 설정해 주세요"; exit 1; }
+          sed -i "s|export const API = '';|export const API = '$API_URL';|" web/js/config.js
+          sed -i "s|connect-src 'self';|connect-src $API_URL;|" web/index.html
+          grep -q "$API_URL" web/js/config.js && grep -q "$API_URL" web/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v5

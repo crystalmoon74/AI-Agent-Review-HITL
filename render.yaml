@@ -1,0 +1,26 @@
+# Render 배포 설정. 키와 접속 문자열은 여기 적지 않는다. sync: false 인 값은 Render 화면에서 직접 넣는다.
+services:
+  - type: web
+    name: ai-agent-review-hitl
+    runtime: python
+    plan: free
+    region: singapore
+    autoDeployTrigger: checksPass
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -X utf8 app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DATABASE_URL       # Supabase > Connect > Session pooler (5432)
+        sync: false
+      - key: BREVO_API_KEY      # 메일을 쓰지 않으면 비워 둔다
+        sync: false
+      - key: MAIL_FROM          # Brevo 에서 확인을 마친 발신 주소
+        sync: false
+      - key: SITE_URL
+        value: https://crystalmoon74.github.io/AI-Agent-Review-HITL
+      - key: ALLOWED_ORIGINS
+        value: https://crystalmoon74.github.io
+      - key: RECOVER_DELAY      # 새 버전으로 바뀔 때 앞 서버가 일을 끝낼 시간(초)
+        value: "90"
